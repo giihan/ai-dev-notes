@@ -1,0 +1,7 @@
+title: AI & Dev Notes
+description: 개발·자동화·AI 기술 노트 — 매일 업데이트되는 실전 테크 가이드
+lang: ko
+baseurl: "/ai-dev-notes"
+url: "https://giihan.github.io"
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
