@@ -21,6 +21,12 @@ layout: default
     {% endif %}
   </header>
 
+  {% if page.image %}
+  <figure class="post-hero">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy" />
+  </figure>
+  {% endif %}
+
   <div class="post-content">
     {{ content }}
   </div>
