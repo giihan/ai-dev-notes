@@ -39,6 +39,41 @@ layout: default
       {{ content }}
     </div>
 
+    <div class="post-share-bar">
+      <div class="share-copy">이 글이 도움이 되셨다면 링크를 공유해 주세요.</div>
+      <button type="button" class="btn-share" id="shareCopyBtn">🔗 글 링크 복사</button>
+    </div>
+
+    {% assign related_count = 0 %}
+    {% capture related_cards %}
+      {% for other in site.posts %}
+        {% if other.url != page.url and related_count < 3 %}
+          {% assign shared = false %}
+          {% for t in page.tags %}
+            {% if other.tags contains t %}{% assign shared = true %}{% endif %}
+          {% endfor %}
+          {% if shared or site.posts.size <= 4 %}
+            {% assign related_count = related_count | plus: 1 %}
+            <a class="related-card" href="{{ other.url | relative_url }}">
+              <div class="related-date">{{ other.date | date: "%Y.%m.%d" }}</div>
+              <div class="related-title">{{ other.title }}</div>
+              {% if other.tags %}
+              <div class="tags">
+                {% for tag in other.tags limit:3 %}<span class="tag">#{{ tag }}</span>{% endfor %}
+              </div>
+              {% endif %}
+            </a>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% if related_count > 0 %}
+    <section class="related-section">
+      <h3>함께 읽으면 좋은 아티클</h3>
+      <div class="related-grid">{{ related_cards }}</div>
+    </section>
+    {% endif %}
+
     <nav class="post-nav" aria-label="이전 및 다음 글">
       {% if page.previous %}
       <a class="post-nav-card" href="{{ page.previous.url | relative_url }}">

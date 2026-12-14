@@ -144,6 +144,17 @@
       updateProgress();
     }
 
+    // Share link copy button
+    const shareBtn = document.getElementById('shareCopyBtn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(window.location.href).then(function () {
+          shareBtn.textContent = '✓ 링크가 복사되었습니다';
+          setTimeout(function () { shareBtn.textContent = '🔗 글 링크 복사'; }, 2000);
+        });
+      });
+    }
+
     // Scroll-to-top button
     const topBtn = document.getElementById('scrollTopBtn');
     if (topBtn) {
