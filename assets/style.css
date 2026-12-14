@@ -274,6 +274,21 @@ body {
   font-weight: 700;
 }
 
+.post-content ul.task-list {
+  padding-left: 4px;
+}
+
+.post-content li.task-list-item {
+  list-style: none;
+  padding-left: 0;
+}
+
+.post-content li.task-list-item input[type="checkbox"] {
+  margin-right: 8px;
+  transform: translateY(1px);
+  accent-color: var(--accent);
+}
+
 /* Callout / Blockquote */
 .post-content blockquote {
   margin: 24px 0;
@@ -335,9 +350,9 @@ body {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   background: var(--surface-soft);
   color: #d6336c;
-  padding: 2px 7px;
-  border-radius: 6px;
-  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.87em;
 }
 
 .post-content pre code {
