@@ -14,6 +14,23 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}" />
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}" />{% endif %}
   <meta name="twitter:card" content="summary_large_image" />
+  {% if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | default: site.description | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.date | date_to_xmlschema }}",
+    {% if page.image %}"image": [{{ page.image | absolute_url | jsonify }}],{% endif %}
+    "author": { "@type": "Person", "name": "giihan" },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
+    "keywords": {{ page.tags | join: ", " | jsonify }}
+  }
+  </script>
+  {% endif %}
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
