@@ -77,12 +77,23 @@
       wrapper.appendChild(table);
     });
 
-    // Add one-click copy button to all code blocks
+    // Add language badge and one-click copy button to all code blocks
     postContent.querySelectorAll('pre').forEach(function (pre) {
       const wrap = document.createElement('div');
       wrap.className = 'code-block-wrap';
       pre.parentNode.insertBefore(wrap, pre);
       wrap.appendChild(pre);
+
+      const codeEl = pre.querySelector('code');
+      const cls = `${pre.className || ''} ${codeEl ? codeEl.className : ''} ${pre.parentElement ? pre.parentElement.className : ''}`;
+      const langMatch = cls.match(/language-([a-z0-9_+-]+)/i);
+      if (langMatch && langMatch[1] && langMatch[1] !== 'plaintext') {
+        wrap.classList.add('has-lang');
+        const badge = document.createElement('span');
+        badge.className = 'code-lang-badge';
+        badge.textContent = langMatch[1];
+        wrap.appendChild(badge);
+      }
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -98,9 +109,11 @@
       wrap.appendChild(btn);
     });
 
-    // Build Sticky Table of Contents
+    // Build Sticky Table of Contents + Mobile Accordion TOC
     const tocList = document.getElementById('tocList');
     const tocCard = document.getElementById('tocCard');
+    const mobileToc = document.getElementById('mobileToc');
+    const mobileTocList = document.getElementById('mobileTocList');
     const headings = Array.from(postContent.querySelectorAll('h2, h3'));
     if (tocList && headings.length > 0) {
       const tocLinks = [];
@@ -111,8 +124,16 @@
         a.className = 'toc-link' + (h.tagName === 'H3' ? ' is-h3' : '');
         a.textContent = h.textContent.trim();
         tocList.appendChild(a);
+        if (mobileTocList) {
+          const ma = a.cloneNode(true);
+          ma.addEventListener('click', function () {
+            if (mobileToc) mobileToc.open = false;
+          });
+          mobileTocList.appendChild(ma);
+        }
         tocLinks.push({ id: h.id, el: h, link: a });
       });
+      if (mobileToc) mobileToc.hidden = false;
 
       function updateActiveToc() {
         const scrollY = window.scrollY + 120;
