@@ -3,35 +3,70 @@ layout: default
 ---
 {% assign words = content | strip_html | size %}
 {% assign read_mins = words | divided_by: 450 | plus: 1 %}
-<article class="post">
-  <header class="post-header">
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %m월 %d일" }}</time>
-      <span class="meta-sep">·</span>
-      <span>약 {{ read_mins }}분 읽기</span>
-    </div>
-    <h1>{{ page.title }}</h1>
-    {% if page.description %}
-    <p class="post-desc">{{ page.description }}</p>
+
+<div class="post-layout">
+  <article class="post-main">
+    <header class="post-header">
+      <div class="post-meta-row">
+        {% if page.tags and page.tags.size > 0 %}
+        <span class="post-category-pill">{{ page.tags.first }}</span>
+        {% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %m월 %d일" }}</time>
+        <span class="meta-dot">·</span>
+        <span>약 {{ read_mins }}분 읽기</span>
+      </div>
+
+      <h1 class="post-title">{{ page.title }}</h1>
+
+      {% if page.description %}
+      <p class="post-desc">{{ page.description }}</p>
+      {% endif %}
+
+      {% if page.tags %}
+      <div class="tags">
+        {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    {% if page.image %}
+    <figure class="post-hero">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" />
+    </figure>
     {% endif %}
-    {% if page.tags %}
-    <div class="tags">
-      {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+
+    <div class="post-content" id="postContent">
+      {{ content }}
     </div>
-    {% endif %}
-  </header>
 
-  {% if page.image %}
-  <figure class="post-hero">
-    <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy" />
-  </figure>
-  {% endif %}
+    <nav class="post-nav" aria-label="이전 및 다음 글">
+      {% if page.previous %}
+      <a class="post-nav-card" href="{{ page.previous.url | relative_url }}">
+        <span class="post-nav-label">← 이전 아티클</span>
+        <strong class="post-nav-title">{{ page.previous.title }}</strong>
+      </a>
+      {% else %}
+      <div class="post-nav-spacer"></div>
+      {% endif %}
 
-  <div class="post-content">
-    {{ content }}
-  </div>
+      {% if page.next %}
+      <a class="post-nav-card post-nav-next" href="{{ page.next.url | relative_url }}">
+        <span class="post-nav-label">다음 아티클 →</span>
+        <strong class="post-nav-title">{{ page.next.title }}</strong>
+      </a>
+      {% endif %}
+    </nav>
 
-  <nav class="post-back">
-    <a href="{{ '/' | relative_url }}">← 전체 글 목록으로 돌아가기</a>
-  </nav>
-</article>
+    <div class="post-back-wrap">
+      <a class="btn-back" href="{{ '/' | relative_url }}">← 전체 아티클 목록 보기</a>
+    </div>
+  </article>
+
+  <aside class="post-toc-aside" aria-label="목차">
+    <div class="toc-card" id="tocCard">
+      <div class="toc-title">목차</div>
+      <nav class="toc-list" id="tocList"></nav>
+      <button type="button" class="toc-top-btn" id="scrollTopBtn">↑ 맨 위로</button>
+    </div>
+  </aside>
+</div>

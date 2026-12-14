@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <title>{% if page.title and page.title != '홈' %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description }}" />
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
@@ -17,29 +17,62 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ai-dev-notes-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=20261214" />
   {% if site.adsense_client %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense_client }}" crossorigin="anonymous"></script>
   {% endif %}
 </head>
-<body>
+<body class="{% if page.layout == 'post' %}is-post{% else %}is-home{% endif %}">
+  {% if page.layout == 'post' %}
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar" id="readProgressBar"></div></div>
+  {% endif %}
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-brand" href="{{ '/' | relative_url }}">
-        <span class="brand-dot"></span>
-        {{ site.title }}
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">{{ site.title }}</span>
+        <span class="brand-badge">TECH</span>
       </a>
-      <span class="site-tagline">개발 · 자동화 · AI 기술 노트</span>
+
+      <div class="header-actions">
+        <a class="nav-link" href="{{ '/' | relative_url }}">아티클</a>
+        <a class="nav-link" href="https://github.com/giihan/ai-dev-notes" target="_blank" rel="noopener">GitHub ↗</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="테마 전환" title="라이트/다크 모드 전환">
+          <span class="theme-icon-light" aria-hidden="true">🌙</span>
+          <span class="theme-icon-dark" aria-hidden="true">☀️</span>
+        </button>
+      </div>
     </div>
   </header>
-  <main class="container">
+
+  <main class="container main-wrap">
     {{ content }}
   </main>
+
   <footer class="site-footer">
-    <div class="container">
-      © {{ site.time | date: '%Y' }} {{ site.title }} · Powered by GitHub Pages
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>{{ site.title }}</strong>
+        <span>개발 · 자동화 · AI 실전 기술 노트</span>
+      </div>
+      <div class="footer-meta">
+        © {{ site.time | date: '%Y' }} {{ site.title }} · Powered by GitHub Pages
+      </div>
     </div>
   </footer>
+
+  <script src="{{ '/assets/app.js' | relative_url }}?v=20261214" defer></script>
 </body>
 </html>

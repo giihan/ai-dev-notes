@@ -2,24 +2,129 @@
 layout: default
 title: 홈
 ---
-<section class="hero">
-  <h1>AI &amp; Dev Notes</h1>
-  <p>개발자 생산성, AI 모델·도구, 자동화 워크플로우를 매일 간결하게 정리합니다.</p>
+<section class="home-hero">
+  <div class="hero-copy">
+    <span class="hero-eyebrow">Engineering &amp; AI Automation</span>
+    <h1>개발 · 자동화 · AI 기술 노트</h1>
+    <p>현업에서 바로 써먹는 AI 에이전트, MCP, 웹 자동화, 개발 생산성 아키텍처를 깊이 있게 기록합니다.</p>
+  </div>
+
+  <div class="hero-toolbar">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        type="search"
+        id="postSearchInput"
+        placeholder="제목, 설명, 태그로 아티클 검색..."
+        autocomplete="off"
+      />
+    </div>
+    <div class="hero-stats">
+      총 <strong id="visibleCount">{{ site.posts.size }}</strong>편의 아티클
+    </div>
+  </div>
+
+  {% assign all_tags = "" | split: "" %}
+  {% for post in site.posts %}
+    {% for tag in post.tags %}
+      {% unless all_tags contains tag %}
+        {% assign all_tags = all_tags | push: tag %}
+      {% endunless %}
+    {% endfor %}
+  {% endfor %}
+
+  {% if all_tags.size > 0 %}
+  <div class="tag-filter-bar" id="tagFilterBar" role="tablist" aria-label="태그 필터">
+    <button type="button" class="filter-pill is-active" data-tag="all">전체</button>
+    {% for tag in all_tags %}
+    <button type="button" class="filter-pill" data-tag="{{ tag | downcase }}">#{{ tag }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
 </section>
 
-<section class="post-list">
-  {% for post in site.posts %}
-  <a class="post-card" href="{{ post.url | relative_url }}">
-    <div class="post-card-date">{{ post.date | date: "%Y-%m-%d" }}</div>
-    <h2>{{ post.title }}</h2>
-    {% if post.description %}<p>{{ post.description }}</p>{% endif %}
-    {% if post.tags %}
-    <div class="tags">
-      {% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+{% if site.posts.size > 0 %}
+  {% assign featured = site.posts.first %}
+  {% assign f_words = featured.content | strip_html | size %}
+  {% assign f_mins = f_words | divided_by: 450 | plus: 1 %}
+  <section class="featured-section" id="featuredSection">
+    <a
+      class="featured-card filterable-post"
+      href="{{ featured.url | relative_url }}"
+      data-title="{{ featured.title | downcase | escape }}"
+      data-desc="{{ featured.description | default: '' | downcase | escape }}"
+      data-tags="{{ featured.tags | join: ',' | downcase | escape }}"
+    >
+      <div class="featured-thumb">
+        {% if featured.image %}
+        <img src="{{ featured.image | relative_url }}" alt="{{ featured.title }}" />
+        {% else %}
+        <div class="thumb-fallback"><span>AI &amp; DEV</span></div>
+        {% endif %}
+      </div>
+      <div class="featured-body">
+        <div class="card-meta">
+          <span class="featured-badge">최신 아티클</span>
+          <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%Y.%m.%d" }}</time>
+          <span class="meta-dot">·</span>
+          <span>약 {{ f_mins }}분 읽기</span>
+        </div>
+        <h2>{{ featured.title }}</h2>
+        {% if featured.description %}
+        <p>{{ featured.description }}</p>
+        {% endif %}
+        {% if featured.tags %}
+        <div class="tags">
+          {% for tag in featured.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </a>
+  </section>
+
+  <section class="posts-section">
+    <div class="section-heading">
+      <h3>전체 아티클</h3>
     </div>
-    {% endif %}
-  </a>
-  {% else %}
-  <p class="empty">아직 작성된 글이 없습니다.</p>
-  {% endfor %}
-</section>
+    <div class="post-grid" id="postGrid">
+      {% for post in site.posts %}
+        {% assign p_words = post.content | strip_html | size %}
+        {% assign p_mins = p_words | divided_by: 450 | plus: 1 %}
+      <a
+        class="post-card filterable-post"
+        href="{{ post.url | relative_url }}"
+        data-title="{{ post.title | downcase | escape }}"
+        data-desc="{{ post.description | default: '' | downcase | escape }}"
+        data-tags="{{ post.tags | join: ',' | downcase | escape }}"
+      >
+        <div class="post-card-thumb">
+          {% if post.image %}
+          <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy" />
+          {% else %}
+          <div class="thumb-fallback"><span>AI &amp; DEV</span></div>
+          {% endif %}
+        </div>
+        <div class="post-card-body">
+          <div class="card-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <span class="meta-dot">·</span>
+            <span>약 {{ p_mins }}분 읽기</span>
+          </div>
+          <h2>{{ post.title }}</h2>
+          {% if post.description %}
+          <p>{{ post.description }}</p>
+          {% endif %}
+          {% if post.tags %}
+          <div class="tags">
+            {% for tag in post.tags limit: 4 %}<span class="tag">#{{ tag }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="empty-state" id="emptyState" hidden>검색 조건에 맞는 아티클이 없습니다.</p>
+  </section>
+{% else %}
+  <p class="empty-state">아직 작성된 글이 없습니다.</p>
+{% endif %}
