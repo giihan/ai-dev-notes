@@ -109,6 +109,21 @@
       wrap.appendChild(btn);
     });
 
+    // Inject clean responsive AdSense in-article slots at ~35% and ~70% of H2 sections
+    const h2List = Array.from(postContent.querySelectorAll('h2'));
+    if (h2List.length >= 4) {
+      const slots = [h2List[2], h2List[Math.min(h2List.length - 1, 5)]].filter(Boolean);
+      slots.forEach(function (targetH2) {
+        const adWrap = document.createElement('div');
+        adWrap.className = 'in-article-ad';
+        adWrap.style.cssText = 'margin:32px 0;text-align:center;min-height:90px;';
+        adWrap.innerHTML =
+          '<ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-4532343378290147"></ins>';
+        targetH2.parentNode.insertBefore(adWrap, targetH2);
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      });
+    }
+
     // Build Sticky Table of Contents + Mobile Accordion TOC
     const tocList = document.getElementById('tocList');
     const tocCard = document.getElementById('tocCard');
