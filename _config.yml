@@ -6,3 +6,4 @@ baseurl: "/ai-dev-notes"
 url: "https://giihan.github.io"
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
+adsense_client: "ca-pub-4532343378290147"
