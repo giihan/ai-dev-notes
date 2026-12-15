@@ -2,18 +2,18 @@
 layout: post
 title: "Playwright로 네이버 블로그 SmartEditor ONE 자동 발행기 만들기: iframe·줄바꿈 붕괴·이미지·인용구·표 카드 렌더링 실전 기록"
 date: 2026-12-14 07:30:00 +0900
+description: "네이버 블로그 공식 OpenAPI 종료 이후 Playwright(playwright-core 1.66)로 스마트에디터 ONE 자동 발행기를 구현하며 마주친 iframe#mainFrame, 한글 IME 줄바꿈 붕괴, filechooser 이미지 업로드, 인용구 포커스 이탈, HTML-to-PNG 표 카드 렌더링 해법을 실제 코드(mcp_server/naver-publisher.mjs) 기준으로 분석합니다."
 image: "/assets/images/2026-12-14-playwright-smarteditor-one-iframe.png"
-tags: ["Playwright", "NaverBlog", "SmartEditorONE", "웹자동화", "MCP", "NodeJS"]
 published: true
 ---
 > **📌 3줄 요약**
 > 1. 네이버 블로그는 **2020년 5월 6일 로그인 방식 글쓰기 OpenAPI를 공식 종료**했기 때문에, 자동 발행 파이프라인을 구축하려면 `playwright-core`로 스마트에디터 ONE의 브라우저 DOM을 직접 제어해야 합니다.
 > 2. 실제 프로덕션 코드(`mcp_server/naver-publisher.mjs`) 기준 핵심 난관은 **이중 `iframe#mainFrame` 분기, `keyboard.insertText` 기반 한글 입력과 `Shift+Enter` 제어, `Escape` + `force: true`를 통한 플로팅 툴바 탈출**입니다.
-> 3. 깨지기 쉬운 에디터 네이티브 표 대신 **Playwright로 HTML 표를 PNG 카드로 사전 렌더링해 이미지로 업로드**하고, AI 에이전트(추론)와 CLI/Playwright 스크립트(실행)를 분리하면 **LLM 토큰 비용 0원**으로 안정성을 확보할 수 있습니다.
+> 3. 깨지기 쉬운 에디터 네이티브 표 대신 **Playwright로 HTML 표를 PNG 카드로 사전 렌더링해 이미지로 업로드**하고, **AI 에이전트**(추론)와 CLI/Playwright 스크립트(실행)를 분리하면 **LLM 토큰 비용 0원**으로 안정성을 확보할 수 있습니다.
 
 워드프레스, Ghost, Blogger, GitHub Pages로 이어지는 멀티 블로그 자동 발행 파이프라인을 구축할 때 가장 마지막까지 발목을 잡는 플랫폼이 **네이버 블로그**입니다. 다른 플랫폼은 REST API나 `git push` 한 번으로 초안 작성부터 이미지 업로드, 태그 등록까지 1초 내에 끝납니다.
 
-반면 네이버 블로그는 **2020년 5월 6일 자로 외부 연동용 '로그인 방식 블로그 오픈 API'를 공식 종료**했습니다. 공식 API가 없는 상태에서 `blog-publisher` 프로젝트처럼 AI 에이전트가 생성한 마크다운 원고를 자동 발행하려면, 결국 실제 크롬 브라우저 위에서 **스마트에디터 ONE(SmartEditor ONE)**을 조종하는 길밖에 없습니다.
+반면 네이버 블로그는 **2020년 5월 6일 자로 외부 연동용 '로그인 방식 블로그 오픈 API'를 공식 종료**했습니다. 공식 API가 없는 상태에서 `blog-publisher` 프로젝트처럼 **AI 에이전트**가 생성한 마크다운 원고를 자동 발행하려면, 결국 실제 크롬 브라우저 위에서 **스마트에디터 ONE(SmartEditor ONE)**을 조종하는 길밖에 없습니다.
 
 하지만 막상 Playwright나 Selenium을 붙여 보면 첫 글부터 에디터가 처참하게 무너집니다. 제목 입력창을 못 찾고, 본문 한글 자모가 분리되며, 인용구나 이미지를 하나 넣은 뒤부터는 커서가 컴포넌트 안에 갇혀 다음 문단이 통째로 증발합니다.
 
@@ -120,7 +120,7 @@ async function focusTrailingTextParagraph(editor, page) {
 }
 ```
 
-스마트에디터 ONE에서 인용구나 이미지를 삽입한 직후 그냥 `Enter`만 누르면, 커서가 여전히 인용구 박스 내부에 머물러 있거나 **플로팅 액션 툴바**가 다음 요소 클릭을 가로챕니다.
+스마트에디터 ONE에서 인용구나 이미지를 삽입한 직후 그냥 `Enter`만 누르면, 커서가 여전히 **인용구 박스** 내부에 머물러 있거나 **플로팅 액션 툴바**가 다음 요소 클릭을 가로챕니다.
 
 `naver-publisher.mjs`는 이를 세 단계로 방어합니다.
 
@@ -134,7 +134,7 @@ async function focusTrailingTextParagraph(editor, page) {
 
 마크다운의 `>` 인용구(특히 글 최상단의 `📌 3줄 요약` 박스)를 일반 텍스트로만 넣으면 가독성이 크게 떨어집니다. `naver-publisher.mjs`의 `insertQuotationBlock()`은 툴바의 인용구 스타일 선택기(`.se-document-toolbar-select-option-button`)를 열어 세로 강조선이 들어간 **`quotation_line`** 스타일을 삽입합니다.
 
-여기서도 **줄바꿈 붕괴** 함정이 기다립니다. 인용구 박스 안에서 일반 `Enter`를 두 번 치거나 `insertText` 안에 `\n`을 섞어 넣으면, 에디터가 인용구 박스를 쪼개거나 의도치 않은 빈 여백 노드를 생성합니다.
+여기서도 **줄바꿈 붕괴** 함정이 기다립니다. **인용구 박스** 안에서 일반 `Enter`를 두 번 치거나 `insertText` 안에 `\n`을 섞어 넣으면, 에디터가 **인용구 박스**를 쪼개거나 의도치 않은 빈 여백 노드를 생성합니다.
 
 코드에서는 인용구 첫 줄(`j === 0`)에만 `toggleBold()`로 굵기를 켠 뒤 텍스트를 넣고 다시 `toggleBold()`로 끄며, 줄과 줄 사이는 반드시 **`Shift+Enter`**(Soft Break)로 연결합니다. 마지막 줄까지 입력이 끝나야 비로소 `focusTrailingTextParagraph()`를 호출해 인용구 밖으로 빠져나옵니다.
 
@@ -228,7 +228,7 @@ node scripts/publish-cli.mjs 2026-12-14 naver publish naver-2.md
 
 ### ② AI 에이전트(MCP / SKILL.md) + CLI 결합 파이프라인 설계
 
-에이전트에게 모든 브라우저 클릭을 맡기지 않고 **역할 경계를 분리**하는 패턴입니다. AI 에이전트는 웹 검색, 교차 검증, 마크다운 구조화(`>` 요약 박스, `|...|` 표, 2~3문장 짧은 문단)까지만 수행해 파일로 저장하고, 실제 브라우저 제어는 `scripts/publish-cli.mjs` 같은 결정론적 도구 호출 한 줄로 넘깁니다.
+에이전트에게 모든 브라우저 클릭을 맡기지 않고 **역할 경계를 분리**하는 패턴입니다. **AI 에이전트**는 웹 검색, 교차 검증, 마크다운 구조화(`>` 요약 박스, `|...|` 표, 2~3문장 짧은 문단)까지만 수행해 파일로 저장하고, 실제 브라우저 제어는 `scripts/publish-cli.mjs` 같은 결정론적 도구 호출 한 줄로 넘깁니다.
 
 ```javascript
 // mcp_server/naver-publisher.mjs의 publishToNaver()를 Node.js에서 직접 호출하는 실행 예시
@@ -282,7 +282,7 @@ await renderCtx.close();
    - *해결:* 반드시 대상 문단을 클릭해 포커스를 잡은 뒤 **`page.keyboard.insertText(text)`**를 사용하세요.
 
 2. **인용구·이미지 삽입 후 `Escape` 없이 다음 텍스트 바로 입력하기**
-   - *증상:* 첫 번째 이미지 바로 위 캡션이나 인용구 박스 안쪽에 이후 본문 수천 자가 통째로 빨려 들어가 서식이 망가집니다.
+   - *증상:* 첫 번째 이미지 바로 위 캡션이나 **인용구 박스** 안쪽에 이후 본문 수천 자가 통째로 빨려 들어가 서식이 망가집니다.
    - *해결:* 비텍스트 블록 직후에는 반드시 `Escape`로 플로팅 툴바를 닫고 `.se-canvas-bottom`을 `{ force: true }`로 클릭해 커서를 바깥으로 꺼내야 합니다.
 
 3. **제목(`fs24`) 입력 후 본문 폰트 크기(`fs16`) 복구를 깜빡하기**
@@ -308,7 +308,7 @@ await renderCtx.close();
 `playwright` 패키지는 테스트용 Chromium 바이너리를 별도 관리하지만, `playwright-core`는 코어 제어 엔진만 가볍게 포함합니다. `channel: 'chrome'`과 `launchPersistentContext()`를 결합하면 사용자 PC에 설치된 정품 Chrome과 코덱·인증서·로그인 프로필을 그대로 재활용할 수 있어 네이버 로그인 유지 및 봇 탐지 회피에 훨씬 유리합니다.
 
 **Q3. Playwright에서 `Shift+Enter`와 `Enter`는 스마트에디터 ONE에서 어떻게 다르게 동작하나요?**
-일반 본문에서 `Enter`는 새로운 `.se-text-paragraph` 문단 노드를 생성하지만, 인용구 박스(`.se-quotation`) 내부에서 `Enter`를 누르면 박스 레이아웃이 분리되거나 여백이 과도하게 벌어질 수 있습니다. 따라서 인용구 박스 안의 여러 줄을 이을 때는 `Shift+Enter`로 부드러운 줄바꿈(`<br>`)을 넣고, 박스를 완전히 빠져나온 뒤에만 `Enter`를 누르는 것이 정석입니다.
+일반 본문에서 `Enter`는 새로운 `.se-text-paragraph` 문단 노드를 생성하지만, **인용구 박스**(`.se-quotation`) 내부에서 `Enter`를 누르면 박스 레이아웃이 분리되거나 여백이 과도하게 벌어질 수 있습니다. 따라서 **인용구 박스** 안의 여러 줄을 이을 때는 `Shift+Enter`로 부드러운 줄바꿈(`<br>`)을 넣고, 박스를 완전히 빠져나온 뒤에만 `Enter`를 누르는 것이 정석입니다.
 
 **Q4. `headless: true`로 백그라운드 완전 무인 실행을 하면 왜 로그인 풀림이나 차단이 잦나요?**
 `headless: true` 환경은 일반 사용자 브라우저와 달리 GPU/WebGL 렌더러 문자열, 창 크기, 미디어 코덱, 폰트 환경 등 다양한 브라우저 핑거프린트 지표에서 차이를 드러냅니다. 로그인 쿠키가 저장된 영구 프로필(`.playwright-profile/naver`)을 쓰더라도 하드웨어 지문이 급변하면 보안 시스템이 비정상 접근으로 판단해 2차 인증이나 캡차를 다시 요구할 확률이 높아집니다.
@@ -338,7 +338,7 @@ await renderCtx.close();
 
 ### 마무리: 추론은 AI에게, DOM과 클릭은 결정론적 코드에게
 
-네이버 블로그 자동화에서 가장 큰 깨달음은 **"AI에게 브라우저 마우스 커서를 실시간으로 맡길 필요가 없다"**는 점입니다. AI 에이전트가 잘하는 영역은 리서치와 구조화된 글쓰기이고, `iframe#mainFrame`·한글 입력·플로팅 툴바 탈출·PNG 표 카드 렌더링처럼 타이밍과 DOM 상태에 민감한 작업은 잘 테스트된 결정론적 Playwright 코드가 훨씬 싸고 정확합니다.
+네이버 블로그 자동화에서 가장 큰 깨달음은 **"AI에게 브라우저 마우스 커서를 실시간으로 맡길 필요가 없다"**는 점입니다. **AI 에이전트**가 잘하는 영역은 리서치와 구조화된 글쓰기이고, `iframe#mainFrame`·한글 입력·플로팅 툴바 탈출·PNG 표 카드 렌더링처럼 타이밍과 DOM 상태에 민감한 작업은 잘 테스트된 결정론적 Playwright 코드가 훨씬 싸고 정확합니다.
 
 오늘 살펴본 `mcp_server/naver-publisher.mjs`의 구조처럼 **추론 계층(마크다운 생성)**과 **실행 계층(Playwright 결정론 스크립트)**을 깔끔하게 분리해 두면, 내일 네이버 에디터의 CSS 클래스 하나가 바뀌더라도 에이전트 파이프라인 전체를 건드리지 않고 실행 모듈 한 파일만 고쳐 즉시 복구할 수 있습니다.
 
@@ -351,3 +351,21 @@ await renderCtx.close();
 - **네이버 블로그 공식 공지 — 로그인 방식 블로그 오픈 API 종료 안내 (2020.05.06)** — 공식 글쓰기 OpenAPI 종료 배경 및 일자 교차 확인
 - **Playwright MCP vs 커스텀 CLI/스크립트 아키텍처 비교 분석** — 접근성 트리 반복 주입에 따른 토큰 누적(수만~10만+ 토큰) 및 Context Rot 트레이드오프 교차 확인
 - **`blog-publisher` 프로젝트 실제 소스코드** (`mcp_server/naver-publisher.mjs`, `mcp_server/publishers.mjs`, `scripts/publish-cli.mjs`) — `iframe#mainFrame` 분기, `.se-*` 셀렉터, `renderTableToPng()` 및 `focusTrailingTextParagraph()` 구현 검증
+
+---
+
+## 📚 함께 읽으면 좋은 추천 개발서
+
+### ① **《단위 테스트》** — 블라디미르 코리코프
+
+![단위 테스트 책 표지 이미지]({{ '/assets/images/2026-12-14-playwright-smarteditor-one-iframe-github-pages-2-item-1.png' | relative_url }})
+
+▲ **《단위 테스트》** / 출처: yes24.com
+
+Playwright 브라우저 자동화처럼 외부 UI 변화에 취약한 코드를 깨지지 않게 유지보수하려면 테스트 설계 원칙이 핵심입니다. **《단위 테스트》**는 회귀 방어력과 유지보수성 사이의 균형을 잡는 실전 기준을 명쾌하게 정리해 줍니다.
+
+👉 [**《단위 테스트》** 쿠팡에서 책 정보 보기](https://link.coupang.com/re/AFFSRP?lptag=AF7592903&subid=blogpublisher&pageKey=%EB%8B%A8%EC%9C%84+%ED%85%8C%EC%8A%A4%ED%8A%B8+%EC%B1%85)
+
+---
+
+* 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
