@@ -2,8 +2,8 @@
 layout: post
 title: "AI Agent Skill(SKILL.md) 구조와 나만의 업무 자동화 스킬 만드는 법"
 date: 2026-12-14 07:30:00 +0900
+description: "매번 같은 프롬프트를 복사·붙여넣기하는 비효율을 끝내는 Agent Skills(SKILL.md) 오픈 표준의 3단계 점진적 공개 구조와 실무용 자동화 스킬 설계법을 정리합니다."
 image: "/assets/images/2026-12-14-ai-agent-skillskillmd.png"
-tags: ["AI에이전트", "SKILLmd", "AgentSkills", "업무자동화", "개발생산성", "ClaudeCode"]
 published: true
 ---
 > **30초 핵심 요약**
@@ -153,3 +153,21 @@ metadata:
 ### 출처 및 참고 자료
 - Agent Skills Open Specification ([agentskills.io](https://agentskills.io)) — 디렉토리 구조, YAML 프론트매터 명세 및 3단계 점진적 공개 아키텍처
 - Claude Code & Agent Skills Best Practices (Anthropic / Claude Docs) — `SKILL.md` 500줄 권장 기준 및 `description` 설계 원칙
+
+---
+
+## 📚 함께 읽으면 좋은 추천 개발서
+
+### ① **《AI 엔지니어링》** — 칩 후옌
+
+![AI 엔지니어링 책 표지 이미지]({{ '/assets/images/2026-12-14-ai-agent-skillskillmd-github-pages-item-1.png' | relative_url }})
+
+▲ **《AI 엔지니어링》** / 출처: yes24.com
+
+AI 에이전트 스킬(SKILL.md)과 프롬프트 워크플로우를 프로덕션 수준으로 안정화하고 평가 체계를 설계하고 싶다면 **《AI 엔지니어링》**을 추천합니다. 모델 선택부터 평가 파이프라인, 가드레일 설계까지 실전 엔지니어링 관점을 체계적으로 다룹니다.
+
+👉 [**《AI 엔지니어링》** 쿠팡에서 책 정보 보기](https://link.coupang.com/re/AFFSRP?lptag=AF7592903&subid=blogpublisher&pageKey=AI+%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81+%EC%B1%85)
+
+---
+
+* 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
