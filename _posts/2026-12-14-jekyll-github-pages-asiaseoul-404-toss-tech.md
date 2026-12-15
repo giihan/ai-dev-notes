@@ -3,7 +3,6 @@ layout: post
 title: "Jekyll GitHub Pages 한국 시간대(Asia/Seoul) 404 및 Toss Tech급 가독성 최적화 가이드"
 date: 2026-12-14 07:30:00 +0900
 description: "한국 시간(KST) 포스팅이 GitHub Pages에서 404 에러를 일으키는 근본 원인을 해결하고, 토스 테크 블로그 수준의 가독성을 확보하는 아키텍처 가이드"
-tags: ["GitHub", "Pages", "Jekyll", "Web", "Performance", "UX", "Typography"]
 published: true
 ---
 > **📌 3줄 요약**
@@ -186,3 +185,21 @@ CSS에 `overflow-x: auto`와 `word-break: normal`을 적용하세요. 모바일�
 
 - [Playwright로 네이버 블로그 SmartEditor ONE 자동 발행기 만들기](https://giihan.github.io/ai-dev-notes/2026/12/14/playwright-smarteditor-one-iframe/)
 - [AI Agent Skill(SKILL.md) 구조와 나만의 업무 자동화 스킬 만드는 법](https://giihan.github.io/ai-dev-notes/2026/12/14/ai-agent-skillskillmd/)
+
+---
+
+## 📚 함께 읽으면 좋은 추천 개발서
+
+### ① **《프로 Git》** — 스콧 샤콘·벤 스트라웁
+
+![프로 Git 책 표지 이미지]({{ '/assets/images/2026-12-14-jekyll-github-pages-asiaseoul-404-toss-tech-github-pages-4-item-1.png' | relative_url }})
+
+▲ **《프로 Git》** / 출처: yes24.com
+
+GitHub Pages 자동 발행 파이프라인을 안정적으로 운영하려면 브랜치·리베이스·충돌 해결의 원리를 정확히 이해해야 합니다. **《프로 Git》**은 실무에서 Git 자동화 트러블슈팅을 막힘없이 해결하는 가장 확실한 레퍼런스입니다.
+
+👉 [**《프로 Git》** 쿠팡에서 책 정보 보기](https://link.coupang.com/re/AFFSRP?lptag=AF7592903&subid=blogpublisher&pageKey=%ED%94%84%EB%A1%9C+Git+%EC%B1%85)
+
+---
+
+* 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
