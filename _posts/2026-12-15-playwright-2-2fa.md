@@ -3,7 +3,6 @@ layout: post
 title: "Playwright 영구 프로필로 2차 인증(2FA) 장벽을 넘는 브라우저 자동화 설계"
 date: 2026-12-15 07:30:00 +0900
 description: "매번 수동으로 로그인을 요구하는 2차 인증 웹 서비스를 Playwright의 Persistent Context를 활용해 안정적으로 자동화하는 엔지니어링 가이드"
-image: "/assets/images/2026-12-15-playwright-2-2fa-github-pages-item-1.png"
 tags: ["Playwright", "Automation", "2FA", "BrowserContext", "DevOps"]
 published: true
 ---
@@ -174,4 +173,4 @@ A: `Default/Cache`, `Default/Code Cache`, `Default/Service Worker` 폴더를 주
 
 *이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.*
 
-👉 [**《가상 면접 사례로 배우는 대규모 시스템 설계 기초》** 쿠팡에서 책 정보 보기](https://link.coupang.com/re/AFFSDP?lptag=AF7592903&subid=blogpublisher&url=https%3A%2F%2Fwww.coupang.com%2Fnp%2Fsearch%3Fq%3D%25EA%25B0%2580%25EC%2583%2581%2520%25EB%25A9%25B4%25EC%25A0%2591%2520%25EC%2582%25AC%25EB%25A1%2580%25EB%25A1%259C%2520%25EB%25B0%25B0%25EC%259A%25B0%25EB%258A%2594%2520%25EB%258C%2580%25EA%25B7%259C%25EB%25AA%25A8%2520%25EC%258B%259C%25EC%258A%25A4%25ED%2585%259C%2520%25EC%2584%25A4%25EA%25B3%2584%2520%25EA%25B8%25B0%25EC%25B4%2588%2520%25EC%25B1%2585)
+👉 [**《가상 면접 사례로 배우는 대규모 시스템 설계 기초》** 쿠팡에서 책 정보 보기](https://link.coupang.com/re/AFFSRP?lptag=AF7592903&subid=blogpublisher&pageKey=%EA%B0%80%EC%83%81+%EB%A9%B4%EC%A0%91+%EC%82%AC%EB%A1%80%EB%A1%9C+%EB%B0%B0%EC%9A%B0%EB%8A%94+%EB%8C%80%EA%B7%9C%EB%AA%A8+%EC%8B%9C%EC%8A%A4%ED%85%9C+%EC%84%A4%EA%B3%84+%EA%B8%B0%EC%B4%88+%EC%B1%85)
