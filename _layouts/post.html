@@ -22,6 +22,10 @@ layout: default
       <p class="post-desc">{{ page.description }}</p>
       {% endif %}
 
+      {% if page.english_url %}
+      <p class="post-lang-switch" style="margin:8px 0 0;font-size:14px;">🌐 <a href="{{ page.english_url }}" hreflang="en" lang="en" rel="alternate">Read this article in English</a></p>
+      {% endif %}
+
       {% if page.tags %}
       <div class="tags">
         {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
