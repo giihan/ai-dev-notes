@@ -49,7 +49,13 @@ layout: default
       {% capture in_article_ad %}<div class="ad-in-article" style="margin:30px 0;text-align:center;"><ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="{{ site.adsense_client }}" data-ad-slot="{{ site.adsense_in_article_slot }}"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>{% endcapture %}
       {% comment %} In-article ads before the 3rd and 6th section heading; auto ads fill the rest. {% endcomment %}
       {% assign sections = content | split: '<h2' %}
+      {% if sections.size >= 4 %}
       {% for part in sections %}{% if forloop.first %}{{ part }}{% else %}{% if forloop.index == 4 or forloop.index == 7 %}{{ in_article_ad }}{% endif %}<h2{{ part }}{% endif %}{% endfor %}
+      {% else %}
+      {% comment %} Posts with fewer than 3 sections: one ad after the 4th paragraph. {% endcomment %}
+      {% assign paras = content | split: '</p>' %}
+      {% for part in paras %}{{ part }}{% unless forloop.last %}</p>{% endunless %}{% if forloop.index == 4 and paras.size > 6 %}{{ in_article_ad }}{% endif %}{% endfor %}
+      {% endif %}
       {% else %}
       {{ content }}
       {% endif %}
