@@ -5,6 +5,7 @@ date: 2026-12-17 07:30:00 +0900
 description: "수많은 이력서 사이에서 엔지니어링 역량을 증명하는 README 작성법, 아키텍처 다이어그램 설계, 그리고 수치 중심의 트러블슈팅 기록 전략을 공유합니다."
 tags: ["Career", "Portfolio", "Documentation", "GitHub", "Architecture", "SoftwareEngineering"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/the-engineering-portfolio-blueprint.html"
 ---
 > **📌 3줄 요약**
 > 1. 채용 담당자는 코드를 읽기 전 README의 아키텍처 다이어그램과 **트러블슈팅 로그**에서 후보자의 '엔지니어링 사고 과정'을 먼저 파악합니다.

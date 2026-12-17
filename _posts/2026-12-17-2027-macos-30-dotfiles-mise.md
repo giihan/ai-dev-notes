@@ -5,6 +5,7 @@ date: 2026-12-17 07:30:00 +0900
 description: "M4 Pro/Max 맥북 초기화부터 런타임 버전 관리까지, 2027년 표준 스택을 활용한 개발 환경 자동 구축 및 유지보수 가이드"
 tags: ["macOS", "Productivity", "Dotfiles", "Mise", "Homebrew", "Automation"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/2027-macos-development-environment-30.html"
 ---
 > **📌 3줄 요약**
 > 1. 매년 반복되는 수동 설정을 버리고 **Homebrew(App) + Mise(Runtime) + Dotfiles(Config)** 조합으로 **30분 만에** 환경을 복구합니다.

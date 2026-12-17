@@ -5,6 +5,7 @@ date: 2026-12-14 07:30:00 +0900
 description: "매번 같은 프롬프트를 복사·붙여넣기하는 비효율을 끝내는 Agent Skills(SKILL.md) 오픈 표준의 3단계 점진적 공개 구조와 실무용 자동화 스킬 설계법을 정리합니다."
 image: "/assets/images/2026-12-14-ai-agent-skillskillmd.png"
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/how-ai-agent-skills-skillmd-turn_0864986627.html"
 ---
 > **30초 핵심 요약**
 > - **Agent Skills(`SKILL.md`)**는 반복되는 업무 절차·도메인 규칙·실행 스크립트를 하나의 폴더로 패키징해 AI 에이전트가 필요할 때만 불러 쓰는 오픈 표준(`agentskills.io`)입니다.
