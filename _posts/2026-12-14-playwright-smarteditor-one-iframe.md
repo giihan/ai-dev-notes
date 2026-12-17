@@ -5,6 +5,7 @@ date: 2026-12-14 07:30:00 +0900
 description: "네이버 블로그 공식 OpenAPI 종료 이후 Playwright(playwright-core 1.66)로 스마트에디터 ONE 자동 발행기를 구현하며 마주친 iframe#mainFrame, 한글 IME 줄바꿈 붕괴, filechooser 이미지 업로드, 인용구 포커스 이탈, HTML-to-PNG 표 카드 렌더링 해법을 실제 코드(mcp_server/naver-publisher.mjs) 기준으로 분석합니다."
 image: "/assets/images/2026-12-14-playwright-smarteditor-one-iframe.png"
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/building-naver-blog-auto-publisher-with.html"
 ---
 > **📌 3줄 요약**
 > 1. 네이버 블로그는 **2020년 5월 6일 로그인 방식 글쓰기 OpenAPI를 공식 종료**했기 때문에, 자동 발행 파이프라인을 구축하려면 `playwright-core`로 스마트에디터 ONE의 브라우저 DOM을 직접 제어해야 합니다.
