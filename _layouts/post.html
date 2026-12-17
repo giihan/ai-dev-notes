@@ -45,8 +45,19 @@ layout: default
     </details>
 
     <div class="post-content" id="postContent">
+      {% if site.adsense_client and site.adsense_in_article_slot %}
+      {% capture in_article_ad %}<div class="ad-in-article" style="margin:30px 0;text-align:center;"><ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="{{ site.adsense_client }}" data-ad-slot="{{ site.adsense_in_article_slot }}"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>{% endcapture %}
+      {% comment %} In-article ads before the 3rd and 6th section heading; auto ads fill the rest. {% endcomment %}
+      {% assign sections = content | split: '<h2' %}
+      {% for part in sections %}{% if forloop.first %}{{ part }}{% else %}{% if forloop.index == 4 or forloop.index == 7 %}{{ in_article_ad }}{% endif %}<h2{{ part }}{% endif %}{% endfor %}
+      {% else %}
       {{ content }}
+      {% endif %}
     </div>
+
+    {% if site.adsense_client and site.adsense_multiplex_slot %}
+    <div class="ad-multiplex" style="margin:36px 0 8px;"><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="{{ site.adsense_client }}" data-ad-slot="{{ site.adsense_multiplex_slot }}"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    {% endif %}
 
     <div class="post-share-bar">
       <div class="share-copy">이 글이 도움이 되셨다면 링크를 공유해 주세요.</div>

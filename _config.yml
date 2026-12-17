@@ -7,6 +7,8 @@ url: "https://giihan.github.io"
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
 adsense_client: "ca-pub-4532343378290147"
+adsense_in_article_slot: "7369629521"
+adsense_multiplex_slot: "5864976165"
 ga4_measurement_id: "G-DFLPE5YD5Y"
 # Search engine ownership tokens (the content="..." value of each verification meta tag)
 google_site_verification: ""
