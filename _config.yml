@@ -8,3 +8,7 @@ markdown: kramdown
 permalink: /:year/:month/:day/:title/
 adsense_client: "ca-pub-4532343378290147"
 ga4_measurement_id: "G-DFLPE5YD5Y"
+# Search engine ownership tokens (the content="..." value of each verification meta tag)
+google_site_verification: ""
+naver_site_verification: ""
+bing_site_verification: ""
