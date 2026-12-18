@@ -5,6 +5,7 @@ date: 2026-12-18 07:30:00 +0900
 description: "API 비용 절감과 서비스 가용성 확보를 위해 Apple Silicon 로컬 자원과 클라우드 API를 유연하게 전환하는 하이브리드 라우팅 아키텍처 설계 가이드"
 tags: ["AI", "AppleSilicon", "Ollama", "Architecture", "LLM"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/apple-silicon-local-llm-3-tier-quota.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
