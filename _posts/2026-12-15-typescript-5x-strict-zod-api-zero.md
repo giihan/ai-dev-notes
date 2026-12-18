@@ -4,6 +4,7 @@ title: "TypeScript 5.x strict 모드와 Zod 런타임 스키마 검증으로 API
 date: 2026-12-15 07:30:00 +0900
 description: "TypeScript 5.x의 엄격한 타입 설정과 Zod를 결합하여 프론트엔드와 백엔드 간의 API 계약 위반을 런타임에서 완벽히 방어하는 아키텍처 설계기"
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/typescript-5x-strict-mode-zod-zero-api.html"
 ---
 > **📌 3줄 요약**
 > 1. 컴파일 타임의 타입 정의만으로는 네트워크를 통해 들어오는 외부 데이터의 변조를 막을 수 없어, 런타임 검증이 필수적입니다.
