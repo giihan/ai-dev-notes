@@ -4,6 +4,7 @@ title: "PostgreSQL 인덱스 설계와 EXPLAIN ANALYZE 실행 계획 읽는 법:
 date: 2026-12-15 07:30:00 +0900
 description: "PostgreSQL 인덱스 전략의 핵심인 복합 인덱스 설계 원리와 EXPLAIN ANALYZE를 통한 쿼리 튜닝 실전 가이드"
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/postgresql-index-design-composite.html"
 ---
 > **📌 3줄 요약**
 > 1. 인덱스는 단순히 '빠르게 검색하는 도구'가 아니라, B-Tree 구조 내에서 정렬된 데이터를 효율적으로 탐색하기 위한 정교한 아키텍처 설계입니다.
