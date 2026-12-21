@@ -4,6 +4,7 @@ title: "SQLite WAL 모드와 Litestream으로 소규모 SaaS를 단일 서버에
 date: 2026-12-15 07:30:00 +0900
 description: "고가의 클라우드 DB 없이 SQLite와 Litestream을 조합해 비용 효율적인 무중단 백업 및 복구 아키텍처를 구축하는 방법"
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/sqlite-wal-mode-litestream-zero.html"
 ---
 > **📌 3줄 요약**
 > 1. 대규모 트래픽이 없는 소규모 SaaS에서 PostgreSQL의 운영 비용은 과도하며, SQLite는 적절한 설정 시 매우 강력한 대안이 됩니다.
