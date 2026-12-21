@@ -5,6 +5,7 @@ date: 2026-12-21 07:30:00 +0900
 description: "네이버 서치어드바이저의 '사이트맵/RSS 형식이 올바르지 않습니다' 에러를 해결하기 위해 Jekyll 기본 Atom 피드를 RSS 2.0 규격으로 수동 전환하는 상세 가이드입니다."
 tags: ["Jekyll", "SEO", "Naver", "RSS", "GitHub-Pages"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/fix-naver-search-advisor-rss-errors.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
