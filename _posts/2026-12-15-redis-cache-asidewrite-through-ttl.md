@@ -4,6 +4,7 @@ title: "Redis 캐시 전략 완전 정리: Cache-Aside·Write-Through·스탬피
 date: 2026-12-15 07:30:00 +0900
 description: "고성능 분산 시스템을 위한 Redis 캐시 전략 총망라. Cache-Aside부터 스탬피드 방지 TTL 지터 설계까지 실무 아키텍처를 상세히 다룹니다."
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/redis-caching-strategies-cache-aside.html"
 ---
 > **📌 3줄 요약**
 > 1. 읽기 중심 서비스는 Cache-Aside, 데이터 무결성이 중요한 시스템은 Write-Through를 선택하는 것이 기본 원칙입니다.
