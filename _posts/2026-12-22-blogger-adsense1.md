@@ -5,6 +5,7 @@ date: 2026-12-22 07:30:00 +0900
 description: "구글 블로거 테마 편집 시 발생하는 AdSense1 위젯 설정 오류의 근본 원인을 분석하고 XML 코드 수동 수정 및 데이터 스키마 일치 방법을 상세히 설명합니다."
 tags: ["Blogger", "Google", "XML", "Troubleshooting", "AdSense"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/fix-blogger-theme-save-error-resolving.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
