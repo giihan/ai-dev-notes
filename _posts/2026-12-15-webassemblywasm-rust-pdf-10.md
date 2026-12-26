@@ -4,6 +4,7 @@ title: "WebAssembly(WASM)와 Rust로 브라우저 내 대용량 이미지·PDF �
 date: 2026-12-15 07:30:00 +0900
 description: "브라우저 메인 스레드 병목을 해결하는 Rust와 WASM 조합의 실전 아키텍처와 성능 최적화 가이드"
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/webassembly-rust-10x-faster-browser.html"
 ---
 > **📌 3줄 요약**
 > 1. 브라우저 메인 스레드에서 대용량 이미지·PDF를 처리하면 UI 렌더링이 멈추는 'Jank' 현상이 발생합니다.
