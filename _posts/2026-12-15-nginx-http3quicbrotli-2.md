@@ -4,6 +4,7 @@ title: "Nginx 리버스 프록시와 HTTP/3(QUIC)·Brotli 압축으로 웹 응�
 date: 2026-12-15 07:30:00 +0900
 description: "Nginx에서 HTTP/3(QUIC)와 Brotli 압축을 적용하여 웹 응답 속도를 2배 개선하는 아키텍처 설계와 실전 설정 가이드."
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/nginx-reverse-proxy-http3-quic-and.html"
 ---
 > **📌 3줄 요약**
 > 1. HTTP/1.1이나 Gzip에 머물러 있다면, 대역폭 점유율이 높은 환경에서 사용자 경험(LCP)이 물리적 한계에 부딪힙니다.
