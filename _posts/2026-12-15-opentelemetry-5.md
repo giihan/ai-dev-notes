@@ -4,6 +4,7 @@ title: "OpenTelemetry와 구조화 로그로 마이크로서비스 장애 원인
 date: 2026-12-15 07:30:00 +0900
 description: "분산 트레이싱과 JSON 로그를 결합하여 MSA 환경의 복잡한 장애를 5분 이내로 추적하는 실전 아키텍처와 구현 가이드"
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/opentelemetry-debugging-find.html"
 ---
 > **📌 3줄 요약**
 > 1. 마이크로서비스 간 호출이 복잡해지면 단순 로그만으로는 장애 발생 지점과 원인을 상관관계로 묶을 수 없습니다.
