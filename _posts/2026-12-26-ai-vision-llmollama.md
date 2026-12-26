@@ -5,6 +5,7 @@ date: 2026-12-26 07:30:00 +0900
 description: "개인정보 유출 걱정 없이 로컬 환경에서 실행하는 나랑 닮은 동물 ai 분석 가이드. LLaVA 모델과 최적화된 닮은 동물 프롬프트 구성법을 공개합니다."
 tags: ["AI", "Ollama", "LLaVA", "Vision-LLM", "Privacy", "Prompt-Engineering"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/animal-lookalike-ai-privacy-first-face.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
