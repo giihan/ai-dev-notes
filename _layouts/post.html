@@ -35,13 +35,13 @@ layout: default
 
     {% if page.image %}
     <figure class="post-hero">
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" />
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" fetchpriority="high" decoding="async" width="1200" height="630" />
     </figure>
     {% endif %}
 
     <details class="mobile-toc" id="mobileToc" hidden>
       <summary>📑 이 글의 목차 보기</summary>
-      <nav class="mobile-toc-list" id="mobileTocList"></nav>
+      <nav class="mobile-toc-list" id="mobileTocList" aria-label="모바일 목차"></nav>
     </details>
 
     <div class="post-content" id="postContent">
@@ -126,7 +126,7 @@ layout: default
   <aside class="post-toc-aside" aria-label="목차">
     <div class="toc-card" id="tocCard">
       <div class="toc-title">목차</div>
-      <nav class="toc-list" id="tocList"></nav>
+      <nav class="toc-list" id="tocList" aria-label="본문 목차"></nav>
       <button type="button" class="toc-top-btn" id="scrollTopBtn">↑ 맨 위로</button>
     </div>
   </aside>
