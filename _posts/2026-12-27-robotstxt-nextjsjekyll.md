@@ -6,6 +6,7 @@ description: "구글 서치콘솔 robots.txt에 의해 차단됨 오류의 구�
 image: "/assets/images/2026-12-27-robotstxt-nextjsjekyll.jpg"
 tags: ["SEO", "GoogleSearchConsole", "NextJS", "Jekyll", "Automation"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/google-search-console-blocked-by.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
