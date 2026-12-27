@@ -5,6 +5,7 @@ date: 2026-12-27 07:30:00 +0900
 description: "Windows WSL2 환경에서 Ollama가 NVIDIA GPU를 인식하지 못하고 CPU로 폴백하는 원인을 분석하고, 드라이버 충돌 제거부터 systemd·KV 캐시 튜닝까지 실전 해결 절차를 정리합니다."
 tags: ["Ollama", "WSL2", "CUDA", "GPU", "LocalLLM", "Windows"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/ollama-wsl2-gpu-acceleration-fix-and.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
