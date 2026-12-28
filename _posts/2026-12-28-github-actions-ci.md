@@ -6,6 +6,7 @@ description: "캐싱, 매트릭스 샤딩, 경로 필터, 동시성 제어를 �
 image: "/assets/images/2026-12-28-github-actions-ci.jpg"
 tags: ["GitHub", "Actions", "CI/CD", "DevOps", "Automation", "Performance"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/github-actions-ci-optimization-caching.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
