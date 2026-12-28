@@ -6,6 +6,7 @@ description: "복합 인덱스 컬럼 순서 결정 공식(ESR), HOT Update 쓰�
 image: "/assets/images/2026-12-28-postgresql-explain-analyze.jpg"
 tags: ["PostgreSQL", "Database", "Index", "SQL", "Performance"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/postgresql-multi-column-index-ordering.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
