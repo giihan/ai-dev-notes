@@ -6,6 +6,7 @@ description: "인기 핫키 트래픽이 몰릴 때 DB 장애를 막는 Redis �
 image: "/assets/images/2026-12-28-redis-per-warriors-vs-timberwolves.jpg"
 tags: ["Redis", "Cache", "DistributedLock", "PER", "Backend", "Architecture"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/redis-cache-stampede-prevention.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
