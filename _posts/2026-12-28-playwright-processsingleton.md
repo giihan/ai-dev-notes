@@ -6,6 +6,7 @@ description: "Playwright 자동화 작업이 같은 Chrome userDataDir에 동시
 image: "/assets/images/2026-12-28-playwright-processsingleton.jpg"
 tags: ["Playwright", "Chromium", "Automation", "NodeJS", "Architecture"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/playwright-processsingleton-error.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
