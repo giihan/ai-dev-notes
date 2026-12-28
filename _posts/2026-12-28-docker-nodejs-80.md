@@ -6,6 +6,7 @@ description: "Node.js 도커 이미지를 멀티스테이지 빌드와 Distroles
 image: "/assets/images/2026-12-28-docker-nodejs-80.jpg"
 tags: ["Docker", "Node.js", "멀티스테이지빌드", "컨테이너보안", "Distroless", "Alpine"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/docker-multi-stage-nodejs-images-cut.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
