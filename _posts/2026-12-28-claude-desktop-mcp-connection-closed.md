@@ -6,6 +6,7 @@ description: "Claude Desktop에서 커스텀 MCP 서버 연결 시 발생하는 
 image: "/assets/images/2026-12-28-claude-desktop-mcp-connection-closed.jpg"
 tags: ["MCP", "ClaudeDesktop", "Debugging", "AI", "Automation"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/claude-desktop-mcp-connection-closed.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
