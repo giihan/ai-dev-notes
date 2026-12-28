@@ -4,6 +4,7 @@ title: "Kubernetes HPA·VPA·KEDA 오토스케일링 비교와 트래픽 급증 
 date: 2026-12-15 07:30:00 +0900
 description: "Kubernetes 오토스케일링 3대 도구 비교와 트래픽 급증 시 발생하는 콜드스타트 문제를 해결하기 위한 프로덕션 환경의 실전 튜닝 전략."
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/kubernetes-hpa-vs-vpa-vs-keda.html"
 ---
 > **📌 3줄 요약**
 > 1. HPA는 CPU/메모리 기반의 반응형 스케일링을 담당하지만, 지표 수집 지연으로 인해 급격한 트래픽 스파이크 대응에는 한계가 명확합니다.
