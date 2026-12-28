@@ -6,6 +6,7 @@ description: "케이뱅크 산타선물 및 돈나무 이벤트 링크 클릭을
 image: "/assets/images/2026-12-28-playwright-mcp.jpg"
 tags: ["케이뱅크산타", "케이뱅크돈나무", "Playwright", "MCP", "AI-Agent", "Automation"]
 published: true
+english_url: "https://giihans.blogspot.com/2026/12/k-bank-santa-money-tree-automation.html"
 ---
 * 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
