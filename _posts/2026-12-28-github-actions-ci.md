@@ -80,6 +80,7 @@ GitHub 호스팅 러너(GitHub-hosted runner)는 매 Job이 시작될 때마다 
 최상단 `paths-ignore` 대신 `dorny/paths-filter`를 첫 번째 `changes` Job에 배치하면, 워크플로우는 항상 실행되되 변경된 영역의 Job만 조건부로 실행됩니다.
 마지막에 `ci-gate` 집계 Job을 하나 두고 이 Job만 Branch Protection 필수 체크로 등록하면, 문서만 바뀐 PR도 20초 만에 초록색 통과 표시를 받고 즉시 머지할 수 있습니다.
 
+{% raw %}
 ```yaml
 name: CI Pipeline
 
@@ -126,6 +127,7 @@ jobs:
               - 'docs/**'
               - '**/*.md'
 ```
+{% endraw %}
 
 위 설정에서 주목할 지점은 `cancel-in-progress` 조건식입니다.
 PR 브랜치에서는 새 커밋이 올라올 때 이전 실행을 과감히 취소하지만, `main` 브랜치 푸시에서는 취소를 막아 메인 라인의 이력 검증과 후속 CD 트리거가 중간에 끊기지 않도록 보호합니다.
@@ -137,6 +139,7 @@ PR 브랜치에서는 새 커밋이 올라올 때 이전 실행을 과감히 취
 의존성 캐싱의 핵심은 최종 설치 폴더(`node_modules`)가 아니라 **패키지 매니저의 다운로드 스토어와 빌드 증분 캐시**를 `hashFiles` 키로 묶는 것입니다.
 테스트 스위트가 4~5분을 넘기기 시작하면 `strategy.matrix.shard`를 사용해 단일 테스트 러너를 여러 대로 쪼개 병렬 실행합니다.
 
+{% raw %}
 ```yaml
   # 2단계: 앱 린트·타입체크 (가벼운 검사 분리)
   app-static-check:
@@ -205,6 +208,7 @@ PR 브랜치에서는 새 커밋이 올라올 때 이전 실행을 과감히 취
           done
           echo "All applicable CI checks passed."
 ```
+{% endraw %}
 
 `strategy.fail-fast: false` 옵션을 명시한 이유는 디버깅 효율 때문입니다.
 기본값인 `true`를 두면 1번 샤드에서 테스트 하나가 깨졌을 때 2번과 3번 샤드가 즉시 중단되어, 개발자가 나머지 실패 케이스를 한 번에 확인하지 못하고 PR을 여러 번 다시 밀어 넣는 악순환이 생깁니다.
@@ -223,6 +227,7 @@ CI 속도를 높이는 과정에서 자주 간과되는 영역이 바로 **트�
 이어 2026년 11월에는 6만여 개 저장소에 미끼 PR을 보내 1,806곳 이상에서 CI를 실행시키고, 이를 통해 깃허브 계정 4,837개 탈취 및 CI 비밀값(Secrets)을 유출한 대규모 공급망 공격 사례도 보고되었습니다.
 외부 포크(Fork) PR에서 실행되는 CI 코드에 프로덕션 배포 키나 토큰이 노출되지 않도록, **PR 검증(CI)은 `pull_request` + 최소 권한(`contents: read`)으로 격리하고, 실제 배포(CD)는 머지 이후 별도 워크플로우로 분리**해야 합니다.
 
+{% raw %}
 ```yaml
 name: CD Deploy (Main Only)
 
@@ -254,6 +259,7 @@ jobs:
       - name: Run deployment step
         run: echo "Deploying verified commit ${{ github.event.workflow_run.head_sha }}"
 ```
+{% endraw %}
 
 이처럼 `workflow_run` 또는 `main` 브랜치 푸시 기반의 보호된 `environment: production`으로 CD를 분리하면, 외부 PR은 시크릿에 접근할 수 없으면서도 메인 머지 직후 자동 배포 흐름을 깔끔하게 유지할 수 있습니다.
 
